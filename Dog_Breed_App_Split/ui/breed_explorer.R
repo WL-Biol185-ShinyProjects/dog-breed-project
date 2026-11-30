@@ -34,19 +34,37 @@
         # Quick facts section
         h3("Quick Facts"),
         
-        # Put four quick facts in boxes across one row
+        # Bootstrap responsive classes:
+        # col-xs-12 = full width on very small screens
+        # col-sm-6  = half width on small screens
+        # col-md-6  = half width on medium screens
+        # col-lg-3  = quarter width on large screens
+        
         fluidRow(
           
-          valueBoxOutput("breed_group_box", width = 3),
+          div(
+            class = "col-xs-12 col-sm-6 col-md-6 col-lg-3",
+            valueBoxOutput("breed_group_box", width = 12)
+          ),
           
-          valueBoxOutput("breed_lifespan_box", width = 3),
+          div(
+            class = "col-xs-12 col-sm-6 col-md-6 col-lg-3",
+            valueBoxOutput("breed_lifespan_box", width = 12)
+          ),
           
-          valueBoxOutput("breed_weight_box", width = 3),
+          div(
+            class = "col-xs-12 col-sm-6 col-md-6 col-lg-3",
+            valueBoxOutput("breed_weight_box", width = 12)
+          ),
           
-          valueBoxOutput("breed_height_box", width = 3)
+          div(
+            class = "col-xs-12 col-sm-6 col-md-6 col-lg-3",
+            valueBoxOutput("breed_height_box", width = 12)
+          )
           
         )
-        
-      )
-
+       
+)
+      
+      
       
