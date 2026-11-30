@@ -638,4 +638,59 @@ h1, h2, h3, h4 {
   opacity: 0.35;
 }
 
+/* ==========================================================
+   12. BREED EXPLORER - QUICK FACT BOX COLORS
+   ========================================================== */
 
+
+/* Target the four Quick Facts boxes using their unique IDs.
+   This prevents the styling from affecting other pages. */
+
+#breed_group_box .small-box,
+#breed_lifespan_box .small-box,
+#breed_weight_box .small-box,
+#breed_height_box .small-box {
+
+  /* Override the default blue with a soft sage background */
+  background-color: #F0F3EE !important;
+
+  /* Use our existing website text color */
+  color: var(--forest) !important;
+
+  /* Match the appearance of our other cards */
+  border: 1px solid var(--stone);
+  border-radius: 12px;
+
+  /* Add a subtle shadow */
+  box-shadow: 0 3px 14px rgba(35, 50, 40, 0.05);
+}
+
+
+/* Change the color of the main values */
+
+.small-box .inner h3 {
+  color: var(--forest) !important;
+  font-weight: 600;
+}
+
+
+/* Change the color of the labels below the values */
+
+.small-box .inner p {
+  color: var(--text-secondary) !important;
+}
+
+
+/* Change the color of the decorative icons */
+
+.small-box .icon {
+  color: var(--sage) !important;
+  opacity: 0.25;
+}
+
+
+/* Prevent the icons from growing when hovered over */
+
+.small-box:hover .icon {
+  font-size: 55px;
+}
