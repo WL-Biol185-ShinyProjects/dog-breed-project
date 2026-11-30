@@ -1364,4 +1364,158 @@ h1, h2, h3, h4 {
   }
 }
 
+/* ==========================================================
+   21. REFERENCES PAGE STYLING
+   ==========================================================
 
+   These rules apply ONLY to the References tab.
+   They preserve all existing content and hyperlinks.
+   ========================================================== */
+
+
+/* PAGE WIDTH ---------------------------------------------- */
+
+/* Prevent the reference lists from stretching too far
+   across large computer screens. */
+
+#shiny-tab-references {
+
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+
+/* SECTION HEADINGS ---------------------------------------- */
+
+/* Give the two section titles consistent spacing. */
+
+#shiny-tab-references h1,
+#shiny-tab-references h2 {
+
+  font-size: 28px;
+  font-weight: 600;
+
+  margin-top: 24px;
+  margin-bottom: 16px;
+}
+
+
+/* REFERENCE LIST CONTAINERS ------------------------------- */
+
+/* Turn each existing bullet list into a white card. */
+
+#shiny-tab-references ul {
+
+  /* Remove the default bullet points */
+  list-style: none;
+
+  /* Use our existing website colors */
+  background-color: var(--surface);
+  border: 1px solid var(--stone);
+
+  /* Match the rounded corners of our other cards */
+  border-radius: 12px;
+
+  /* Add space inside and below each card */
+  padding: 6px 22px;
+  margin-bottom: 28px;
+
+  /* Subtle shadow consistent with other pages */
+  box-shadow: 0 3px 14px rgba(35, 50, 40, 0.05);
+}
+
+
+/* INDIVIDUAL REFERENCES ----------------------------------- */
+
+/* Separate each reference with a subtle horizontal line. */
+
+#shiny-tab-references li {
+
+  padding: 14px 0;
+  border-bottom: 1px solid var(--stone);
+
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+
+/* Remove the unnecessary line below the last reference. */
+
+#shiny-tab-references li:last-child {
+
+  border-bottom: none;
+}
+
+
+/* HYPERLINK APPEARANCE ------------------------------------ */
+
+/* Replace the default bright blue with forest green. */
+
+#shiny-tab-references li a {
+
+  color: var(--forest);
+  font-weight: 500;
+
+  text-decoration: none;
+
+  /* Allow the link to fill the available row */
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  /* Allow long reference names to wrap */
+  overflow-wrap: anywhere;
+
+  transition: color 0.2s ease;
+}
+
+
+/* Add a small arrow beside each link.
+   This is decorative and does not change the link itself. */
+
+#shiny-tab-references li a::after {
+
+  content: "\2197";
+
+  color: var(--sage);
+  font-size: 18px;
+
+  /* Push the arrow to the right side of the card */
+  margin-left: auto;
+  flex-shrink: 0;
+}
+
+
+/* Give users visual feedback when hovering over a link. */
+
+#shiny-tab-references li a:hover {
+
+  color: var(--sage);
+  text-decoration: underline;
+}
+
+
+/* Keep keyboard navigation visible. */
+
+#shiny-tab-references li a:focus-visible {
+
+  outline: 2px solid var(--sage);
+  outline-offset: 4px;
+  border-radius: 3px;
+}
+
+
+/* SMALL SCREEN ADJUSTMENTS -------------------------------- */
+
+/* Reduce padding when the browser window is narrow. */
+
+@media (max-width: 768px) {
+
+  #shiny-tab-references ul {
+    padding: 6px 14px;
+  }
+
+  #shiny-tab-references li {
+    padding: 12px 0;
+  }
+}
