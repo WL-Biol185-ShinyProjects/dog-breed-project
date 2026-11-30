@@ -63,9 +63,33 @@
    ---------------------------------------------------------- */
 
 body {
+
+  /* Use a clean, modern system font */
+  font-family: -apple-system, BlinkMacSystemFont,
+               "Segoe UI", Roboto, sans-serif;
+
   color: var(--text-primary);
   font-size: 15px;
   line-height: 1.6;
+}
+
+/* Give all headings consistent typography */
+
+h1, h2, h3, h4 {
+
+  font-family: inherit;
+  font-weight: 600;
+  color: var(--forest);
+  letter-spacing: -0.4px;
+}
+
+
+/* Make page titles more prominent */
+
+.content-wrapper h1 {
+
+  font-size: 32px;
+  margin-bottom: 12px;
 }
 
 
@@ -694,3 +718,205 @@ h1, h2, h3, h4 {
 .small-box:hover .icon {
   font-size: 55px;
 }
+
+/* ==========================================================
+   13. BREED EXPLORER - PROFILE CARD
+   ========================================================== */
+
+
+/* MAIN PROFILE CONTAINER ---------------------------------- */
+
+.breed-profile-card {
+
+  /* Match the white cards used throughout the app */
+  background-color: var(--surface);
+
+  /* Create a subtle boundary around the profile */
+  border: 1px solid var(--stone);
+  border-radius: 16px;
+
+  /* Add breathing room inside the card */
+  padding: 28px;
+
+  /* Separate the card from other sections */
+  margin-top: 24px;
+  margin-bottom: 28px;
+
+  /* Add a subtle shadow for depth */
+  box-shadow: 0 3px 14px rgba(35, 50, 40, 0.05);
+}
+
+
+/* PHOTO COLUMN -------------------------------------------- */
+
+.breed-photo-column img {
+
+  /* Make the photo fill its available column */
+  width: 100% !important;
+  max-width: 100% !important;
+
+  /* Maintain a consistent photo shape */
+  aspect-ratio: 4 / 5;
+  height: auto !important;
+
+  /* Crop the photo without stretching it */
+  object-fit: cover;
+
+  /* Override the existing inline image styling */
+  border-radius: 12px !important;
+  margin: 0 !important;
+  box-shadow: none !important;
+}
+
+
+/* BREED INFORMATION COLUMN -------------------------------- */
+
+.breed-info-column {
+
+  /* Create separation between the photo and text */
+  padding: 8px 24px;
+}
+
+
+/* SMALL LABEL ABOVE BREED NAME ---------------------------- */
+
+.breed-eyebrow {
+
+  color: var(--sage);
+  font-size: 11px;
+  font-weight: 700;
+
+  /* Increase spacing between letters */
+  letter-spacing: 2px;
+
+  margin-bottom: 8px;
+}
+
+
+/* MAIN BREED NAME ----------------------------------------- */
+
+.breed-profile-title {
+
+  color: var(--forest);
+  font-size: 32px;
+  font-weight: 600;
+
+  /* Remove unnecessary default heading spacing */
+  margin-top: 0;
+  margin-bottom: 16px;
+}
+
+
+/* SUBSECTION HEADINGS ------------------------------------- */
+
+.breed-info-column h4 {
+
+  color: var(--forest);
+  font-size: 17px;
+  font-weight: 600;
+
+  margin-top: 24px;
+  margin-bottom: 10px;
+}
+
+
+/* BREED DESCRIPTION --------------------------------------- */
+
+.breed-profile-description {
+
+  /* Comfortable reading size and line spacing */
+  font-size: 15px;
+  line-height: 1.8;
+
+  color: var(--text-primary);
+}
+
+
+/* TEMPERAMENT --------------------------------------------- */
+
+.breed-temperament {
+
+  /* Highlight temperament using a soft green background */
+  background-color: #F0F3EE;
+  color: var(--forest);
+
+  border-radius: 8px;
+  padding: 12px 16px;
+
+  font-size: 14px;
+  font-weight: 500;
+}
+
+
+/* ENLARGE PHOTO BUTTON ------------------------------------ */
+
+.breed-photo-button {
+
+  /* Replace the default Shiny button appearance */
+  background-color: var(--surface);
+  color: var(--forest);
+
+  border: 1px solid var(--stone);
+  border-radius: 8px;
+
+  /* Make the button span the photo's width */
+  width: 100%;
+
+  padding: 10px 16px;
+  margin-top: 12px;
+
+  font-size: 13px;
+  font-weight: 500;
+
+  /* Smooth transition when hovering */
+  transition: background-color 0.2s ease;
+}
+
+
+/* Change the button color when hovered */
+
+.breed-photo-button:hover {
+
+  background-color: #F0F3EE;
+  color: var(--forest);
+  border-color: var(--sage);
+}
+
+
+/* SUBTLE HORIZONTAL DIVIDER ------------------------------- */
+
+.breed-profile-card hr {
+
+  border: 0;
+  border-top: 1px solid var(--stone);
+
+  margin: 18px 0;
+}
+
+
+/* RESPONSIVE STYLING -------------------------------------- */
+
+/* When the browser becomes narrower, reduce padding
+   and allow the photo and information to stack. */
+
+@media (max-width: 991px) {
+
+  .breed-profile-card {
+    padding: 18px;
+  }
+
+  .breed-info-column {
+    padding: 24px 15px 8px;
+  }
+
+  .breed-profile-title {
+    font-size: 26px;
+  }
+
+  .breed-photo-column img {
+    aspect-ratio: 4 / 3;
+  }
+}
+
+
+

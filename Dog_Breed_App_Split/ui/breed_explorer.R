@@ -13,23 +13,79 @@
           choices = sort(dog_data_clean$name)
         ),
         
-        # Displays the selected breed photo; click to see it larger.
-        uiOutput("breed_image"),
-        actionButton("view_photo", "Enlarge Photo"),
+        # BREED PROFILE CARD --------------------------------------------
         
-        # Displays the name of the breed selected by the user
-        h2(textOutput("breed_name")),
+        # Create one container for the photo and breed information.
+        # The class lets us style this specific container in CSS.
         
-        # Display the breed description
-        textOutput("breed_description"),
+        div(
+          class = "breed-profile-card",
+          
+          # Create a responsive two-column layout.
+          fluidRow(
+            
+            # LEFT COLUMN: BREED PHOTO ----------------------------------
+            
+            # On smaller screens, the photo takes up the full width.
+            # On larger screens, it takes up 5 of the 12 columns.
+            
+            div(
+              class = "col-xs-12 col-md-5 breed-photo-column",
+              
+              # Display the selected breed's photo
+              uiOutput("breed_image"),
+              
+              # Allow users to enlarge the photo
+              actionButton(
+                inputId = "view_photo",
+                label = "View Full Photo",
+                icon = icon("expand"),
+                class = "breed-photo-button"
+              )
+            ),
+            
+            # RIGHT COLUMN: BREED INFORMATION ---------------------------
+            
+            # Use the remaining 7 columns for breed information.
+            # On smaller screens, this appears below the photo.
+            
+            div(
+              class = "col-xs-12 col-md-7 breed-info-column",
+              
+              # Small introductory label above the breed name
+              div(
+                class = "breed-eyebrow",
+                "MEET THE BREED"
+              ),
+              
+              # Dynamically display the selected breed's name
+              h2(
+                class = "breed-profile-title",
+                textOutput("breed_name")
+              ),
+              
+              # Add a subtle divider
+              tags$hr(),
+              
+              # Breed description
+              h4("About the Breed"),
+              
+              div(
+                class = "breed-profile-description",
+                textOutput("breed_description")
+              ),
+              
+              # Breed temperament
+              h4("Temperament"),
+              
+              div(
+                class = "breed-temperament",
+                textOutput("breed_temperament")
+              )
+            )
+          )
+        ),
         
-        br(),
-        
-        # Display temperament separately because it is longer text
-        h4("Temperament"),
-        textOutput("breed_temperament"),
-        
-        br(),
         
         # Quick facts section
         h3("Quick Facts"),
