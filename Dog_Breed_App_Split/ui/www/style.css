@@ -1267,4 +1267,101 @@ h1, h2, h3, h4 {
   border-top: 3px solid var(--sage);
 }
 
+/* ==========================================================
+   20. QUESTIONNAIRE LAYOUT REFINEMENTS
+   ==========================================================
+
+   Improve the spacing and proportions of questionnaire
+   answer choices without changing their functionality.
+   ========================================================== */
+
+
+/* QUESTION WIDTH ------------------------------------------ */
+
+/* Shiny gives radio button groups a default width.
+   Override this so they fill their parent container. */
+
+.content-wrapper .shiny-input-radiogroup,
+.content-wrapper .shiny-input-checkboxgroup {
+
+  width: 100% !important;
+  max-width: 100%;
+}
+
+
+/* QUESTION HEADINGS --------------------------------------- */
+
+/* Add breathing room between the question and its answers. */
+
+.content-wrapper .shiny-input-radiogroup > label,
+.content-wrapper .shiny-input-checkboxgroup > label {
+
+  display: block;
+  margin-bottom: 18px;
+  line-height: 1.4;
+}
+
+
+/* ANSWER CHOICE CONTAINERS -------------------------------- */
+
+/* Make each answer box fill the available width. */
+
+.content-wrapper .shiny-input-radiogroup .radio,
+.content-wrapper .shiny-input-checkboxgroup .checkbox {
+
+  width: 100%;
+
+  /* Include padding and borders in the total width */
+  box-sizing: border-box;
+
+  /* Reduce the height of each answer box */
+  padding: 10px 14px;
+
+  /* Create consistent spacing between answers */
+  margin-top: 0;
+  margin-bottom: 10px;
+
+  border-radius: 8px;
+}
+
+
+/* ANSWER TEXT --------------------------------------------- */
+
+.content-wrapper .shiny-input-radiogroup .radio label,
+.content-wrapper .shiny-input-checkboxgroup .checkbox label {
+
+  /* Keep answer text readable but not oversized */
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 1.5;
+
+  /* Allow the label to fill the entire answer box */
+  display: block;
+  width: 100%;
+
+  /* Indicate that the answer is clickable */
+  cursor: pointer;
+}
+
+
+/* REMOVE EXTRA SPACE BELOW THE FINAL ANSWER ---------------- */
+
+.content-wrapper .shiny-input-radiogroup .radio:last-child,
+.content-wrapper .shiny-input-checkboxgroup .checkbox:last-child {
+
+  margin-bottom: 0;
+}
+
+
+/* SMALL SCREEN ADJUSTMENTS -------------------------------- */
+
+@media (max-width: 768px) {
+
+  .content-wrapper .shiny-input-radiogroup .radio,
+  .content-wrapper .shiny-input-checkboxgroup .checkbox {
+
+    padding: 10px 12px;
+  }
+}
+
 
