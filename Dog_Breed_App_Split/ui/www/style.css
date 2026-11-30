@@ -918,5 +918,353 @@ h1, h2, h3, h4 {
   }
 }
 
+/* ==========================================================
+   14. GLOBAL BUTTON STYLING
+   ========================================================== */
+
+
+/* Style standard buttons throughout the website */
+
+.content-wrapper .btn-default {
+
+  /* White background with forest green text */
+  background-color: var(--surface);
+  color: var(--forest);
+
+  /* Replace the default gray border */
+  border: 1px solid var(--stone);
+  border-radius: 8px;
+
+  /* Make buttons more comfortable to click */
+  padding: 10px 18px;
+
+  font-size: 14px;
+  font-weight: 600;
+
+  /* Smooth transition between normal and hover states */
+  transition: background-color 0.2s ease,
+              border-color 0.2s ease;
+}
+
+
+/* Change the button appearance when hovered */
+
+.content-wrapper .btn-default:hover {
+
+  background-color: #F0F3EE;
+  color: var(--forest);
+  border-color: var(--sage);
+}
+
+
+/* Style primary action buttons */
+
+.content-wrapper .btn-primary,
+.content-wrapper .btn-success {
+
+  background-color: var(--forest);
+  border-color: var(--forest);
+  color: white;
+
+  border-radius: 8px;
+  padding: 10px 20px;
+
+  font-weight: 600;
+}
+
+
+/* Slightly lighten primary buttons when hovered */
+
+.content-wrapper .btn-primary:hover,
+.content-wrapper .btn-success:hover {
+
+  background-color: var(--sage);
+  border-color: var(--sage);
+  color: white;
+}
+
+/* ==========================================================
+   15. DROPDOWN AND INPUT STYLING
+   ========================================================== */
+
+
+/* Style standard dropdowns and Selectize dropdowns */
+
+.content-wrapper .form-control,
+.content-wrapper .selectize-input {
+
+  background-color: var(--surface);
+
+  /* Match the rest of our card styling */
+  border: 1px solid var(--stone);
+  border-radius: 8px;
+
+  /* Give the text more breathing room */
+  padding: 12px 14px;
+  min-height: 44px;
+
+  font-size: 14px;
+  color: var(--text-primary);
+
+  /* Remove the default inset shadow */
+  box-shadow: none;
+}
+
+
+/* Highlight the dropdown when the user interacts with it */
+
+.content-wrapper .selectize-input.focus,
+.content-wrapper .form-control:focus {
+
+  border-color: var(--sage);
+
+  /* Subtle green outline */
+  box-shadow: 0 0 0 3px rgba(100, 123, 104, 0.12);
+}
+
+
+/* Style the menu that opens below the dropdown */
+
+.content-wrapper .selectize-dropdown {
+
+  background-color: var(--surface);
+
+  border: 1px solid var(--stone);
+  border-radius: 8px;
+
+  box-shadow: 0 4px 16px rgba(35, 50, 40, 0.08);
+}
+
+
+/* Add spacing between individual dropdown options */
+
+.content-wrapper .selectize-dropdown .option {
+
+  padding: 10px 14px;
+}
+
+
+/* Highlight the currently hovered option */
+
+.content-wrapper .selectize-dropdown .active {
+
+  background-color: #F0F3EE;
+  color: var(--forest);
+}
+
+/* ==========================================================
+   16. GLOBAL CONTENT WIDTH AND SPACING
+   ========================================================== */
+
+
+/* Prevent pages from becoming excessively wide */
+
+.content-wrapper .content {
+
+  /* Maximum width on large desktop monitors */
+  max-width: 1440px;
+
+  /* Center the content within the available space */
+  margin-left: auto;
+  margin-right: auto;
+
+  /* Consistent spacing around each page */
+  padding: 32px;
+}
+
+
+/* Reduce padding when using a smaller browser window */
+
+@media (max-width: 991px) {
+
+  .content-wrapper .content {
+    padding: 20px;
+  }
+}
+
+
+/* Reduce padding further on mobile devices */
+
+@media (max-width: 576px) {
+
+  .content-wrapper .content {
+    padding: 14px;
+  }
+}
+
+/* ==========================================================
+   17. SIDEBAR NAVIGATION REFINEMENTS
+   ========================================================== */
+
+
+/* Add space around individual navigation links */
+
+.skin-green .sidebar-menu > li {
+
+  margin: 5px 10px;
+}
+
+
+/* Give navigation links a softer, modern appearance */
+
+.skin-green .sidebar-menu > li > a {
+
+  border-radius: 8px;
+
+  padding: 13px 14px;
+
+  font-size: 14px;
+
+  transition: background-color 0.2s ease;
+}
+
+
+/* Highlight the page the user is currently viewing */
+
+.skin-green .sidebar-menu > li.active > a {
+
+  background-color: var(--forest);
+
+  border-left: 3px solid var(--tan);
+
+  color: white;
+}
+
+
+/* Use the warm tan accent for the active page icon */
+
+.skin-green .sidebar-menu > li.active > a > i {
+
+  color: var(--tan);
+}
+
+
+/* Highlight other navigation links when hovered */
+
+.skin-green .sidebar-menu > li:hover > a {
+
+  background-color: #506B59;
+  color: white;
+}
+
+
+/* Keep the original compact layout when collapsed */
+
+@media (min-width: 768px) {
+
+  .sidebar-collapse .sidebar-menu > li {
+    margin: 0;
+  }
+
+  .sidebar-collapse .sidebar-menu > li > a {
+    border-radius: 0;
+    padding: 12px 5px 12px 15px;
+  }
+}
+
+/* ==========================================================
+   18. QUESTIONNAIRE INPUT STYLING
+   ========================================================== */
+
+
+/* Style radio button and checkbox option containers */
+
+.content-wrapper .shiny-input-radiogroup .radio,
+.content-wrapper .shiny-input-checkboxgroup .checkbox {
+
+  background-color: var(--surface);
+
+  border: 1px solid var(--stone);
+  border-radius: 8px;
+
+  padding: 12px 14px;
+  margin-bottom: 8px;
+
+  transition: background-color 0.2s ease;
+}
+
+
+/* Highlight an option when hovered */
+
+.content-wrapper .shiny-input-radiogroup .radio:hover,
+.content-wrapper .shiny-input-checkboxgroup .checkbox:hover {
+
+  background-color: #F0F3EE;
+  border-color: var(--sage);
+}
+
+
+/* Replace the default blue selection indicator */
+
+.content-wrapper input[type="radio"],
+.content-wrapper input[type="checkbox"] {
+
+  accent-color: var(--forest);
+}
+
+
+/* Highlight the entire selected option */
+
+.content-wrapper .radio:has(input:checked),
+.content-wrapper .checkbox:has(input:checked) {
+
+  background-color: #F0F3EE;
+  border-color: var(--sage);
+}
+
+
+/* Make question labels more prominent */
+
+.content-wrapper .shiny-input-radiogroup > label,
+.content-wrapper .shiny-input-checkboxgroup > label {
+
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--forest);
+
+  margin-bottom: 12px;
+}
+
+/* ==========================================================
+   19. BREED EXPLORER - FINAL REFINEMENTS
+   ========================================================== */
+
+
+/* Keep longer descriptions comfortable to read */
+
+.breed-profile-description {
+
+  font-size: 15px;
+  line-height: 1.7;
+}
+
+
+/* Prevent breed photos from becoming excessively tall */
+
+.breed-photo-column img {
+
+  max-height: 460px;
+  object-fit: cover;
+}
+
+
+/* Give the profile card more separation from Quick Facts */
+
+.breed-profile-card {
+
+  margin-bottom: 32px;
+}
+
+
+/* Make the Quick Facts cards feel slightly more structured */
+
+#breed_group_box .small-box,
+#breed_lifespan_box .small-box,
+#breed_weight_box .small-box,
+#breed_height_box .small-box {
+
+  /* Small sage accent along the top of each card */
+  border-top: 3px solid var(--sage);
+}
 
 
