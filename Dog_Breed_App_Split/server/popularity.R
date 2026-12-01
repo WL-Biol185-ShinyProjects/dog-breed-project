@@ -26,14 +26,17 @@ output$breed_plot <- renderPlot({
 
 output$breed_legend <- renderUI({
   div(
-    style = "border:2px solid #75462F; border-radius:10px; padding:12px 16px; background:white; color:#202124;",
-    h4("Key", style = "font-weight:bold; margin-top:0; color:#202124;"),
-    lapply(sort(names(breed_pal)), function(b) {
-      div(
-        style = "display:flex; align-items:center; margin-bottom:6px;",
-        span(style = paste0("display:inline-block; width:28px; height:5px; border-radius:3px; margin-right:8px; background:", breed_pal[[b]], ";")),
-        b
-      )
-    })
+    style = "box-sizing:border-box; width:100%; margin-top:10px; border:2px solid #75462F; border-radius:10px; padding:12px 16px; background:white; color:#202124;",
+    h4("Dog Breeds", style = "font-weight:bold; margin-top:0; color:#202124;"),
+    div(
+      style = "display:grid; grid-template-columns:repeat(auto-fill, minmax(190px, 1fr)); gap:6px 16px;",
+      lapply(sort(names(breed_pal)), function(b) {
+        div(
+          style = "display:flex; align-items:center;",
+          span(style = paste0("display:inline-block; flex:0 0 28px; height:5px; border-radius:3px; margin-right:8px; background:", breed_pal[[b]], ";")),
+          b
+        )
+      })
+    )
   )
 })

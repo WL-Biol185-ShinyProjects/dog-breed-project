@@ -260,11 +260,7 @@ library(rnaturalearth)
           animate = animationOptions(interval = 900)   # adds a play button
         ),
         
-        # put line graph and legend in separate columns
-        fluidRow(
-          column(9, plotOutput("breed_plot", height = "550px")),
-          fluidRow(
-            column(9, plotOutput("breed_plot", height = "550px")),
-            column(3, uiOutput("breed_legend"))
-          ))
+        plotOutput("breed_plot", height = "550px"),
+        uiOutput("breed_legend")
       )
+      
