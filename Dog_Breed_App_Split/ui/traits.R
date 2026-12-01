@@ -7,9 +7,7 @@ library(tidyr)
 library(readr)
 library(sf)
 library(rnaturalearth)
-# Packages for pawprint cursor
-library(htmlwidgets)
-library(htmltools)
+
 #Packages for popularity slider 
 library(ggplot2)
 library(stringr)
@@ -196,8 +194,7 @@ library(stringr)
           className = "dog-breed-map-key"
         )
       
-      dog_map <- dog_map %>% prependContent()
-      
+  
       # BREED RANK FEATURE
       # this should be a slider feature showing the top 10 most popular dog breeds each year - x axis shows year, y axis shows breed rank
       
