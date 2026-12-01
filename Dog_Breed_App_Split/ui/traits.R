@@ -246,9 +246,10 @@ library(rnaturalearth)
       
       p("Use the slider to navigate between years and see how the top 10 most popular dog breeds have shifted over time!"), #slider caption
      
+      # changing the size of the animation play button 
       tags$style(HTML(
          ".slider-animate-button 
-         { font-size: 36px !important;
+         { font-size: 72px !important;
          padding: 6px 14px;
          }"
          )),
