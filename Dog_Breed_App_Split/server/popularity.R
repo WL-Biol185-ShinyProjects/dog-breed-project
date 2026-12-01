@@ -11,7 +11,7 @@ output$breed_plot <- renderPlot({
   # popularity plot specifications 
   ggplot(d, aes(x = year, y = rank, colour = Breed)) +
     geom_line(aes(group = grp), linewidth = 2.5) +
-    geom_point(size = 3) +
+    geom_point(size = 4) +
     scale_x_continuous(breaks = breed_years,
                        limits = c(min(breed_years), max(breed_years))) +
     scale_y_reverse(breaks = 1:10, limits = c(10.5, 0.5)) +   # rank 1 at the top
