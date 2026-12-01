@@ -10,7 +10,7 @@ output$breed_plot <- renderPlot({
   
   # popularity plot specifications 
   ggplot(d, aes(x = year, y = rank, colour = Breed)) +
-    geom_line(aes(group = grp), linewidth = 1.3) +
+    geom_line(aes(group = grp), linewidth = 2.5) +
     geom_point(size = 3) +
     scale_x_continuous(breaks = breed_years,
                        limits = c(min(breed_years), max(breed_years))) +
