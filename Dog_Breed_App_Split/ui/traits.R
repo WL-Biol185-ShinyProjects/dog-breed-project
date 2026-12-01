@@ -244,12 +244,12 @@ library(rnaturalearth)
       
       h2("Top 10 Most Popular Dog Breeds Over Time"),
       
-      p("Use the slider to navigate between years and see how the top 10 most popular dog breeds have shifted over time!"), #slider caption
+      p("Press the play button or use the slider to see how the top 10 most popular dog breeds have shifted over time!"), #slider caption
      
-      # changing the size of the animation play button and centering it in the page 
+      # play button specifications - set button size, color, and center in the page 
       tags$style(HTML(
-        ".slider-animate-button { font-size: 36px !important; padding: 6px 14px; } 
-        .slider-animate-container { text-align: center !important; width: 100%;}"
+        ".slider-animate-button { font-size: 36px !important; padding: 6px 14px; color: #FF7F00 !important;} 
+        .slider-animate-container { text-align: center !important; width: 100%;}" 
         )),
        
       sliderInput(
