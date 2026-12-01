@@ -245,6 +245,14 @@ library(rnaturalearth)
       h2("Top 10 Most Popular Dog Breeds Over Time"),
       
       p("Use the slider to navigate between years and see how the top 10 most popular dog breeds have shifted over time!"), #slider caption
+     
+      tags$style(HTML(
+         ".slider-animate-button 
+         { font-size: 36px !important;
+         padding: 6px 14px;
+         }"
+         )),
+       
       sliderInput(
         "breed_year", "Year",
         min = min(breed_years), max = max(breed_years), value = min(breed_years),

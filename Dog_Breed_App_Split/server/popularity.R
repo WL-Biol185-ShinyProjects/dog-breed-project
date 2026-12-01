@@ -24,5 +24,8 @@ output$breed_plot <- renderPlot({
     guides(colour = "none", fill = "none") +
     labs(x = "Year", y = "Dog Breed Popularity Rank") + # x axis and y axis labels
     theme_minimal(base_size = 14) +
-    theme(panel.grid.minor = element_blank())
+    theme(panel.grid.minor = element_blank(),
+          axis.title = element_text(face = "bold"),   # bold axis text 
+          axis.text  = element_text(face = "bold")    # bold axis text 
+ )
 })
