@@ -231,38 +231,51 @@ library(rnaturalearth)
       
       # TRAITS & TRENDS PAGE -------------------------
       
+      # define legend map for popularity line graph
+      breed_legend <- div(
+        style = "border:2px solid #75462F; border-radius:10px; padding:12px 16px; background:white;",
+        h4("Breed", style = "font-weight:bold; margin-top:0;"),
+        lapply(sort(names(breed_pal)), function(b) {
+          div(
+            style = "display:flex; align-items:center; margin-bottom:6px;",
+            span(style = paste0("display:inline-block; width:28px; height:5px; border-radius:3px; margin-right:8px; background:", breed_pal[[b]], ";")),
+            b
+          )
+        })
+      )
+      
+      #add features to page 
       tabItem(
         tabName = "traits",
         
         h1("Traits & Trends"),
         # map caption
-        p("Explore dog breeds by country of origin. Colored countries have recorded breeds; their colors indicate continent (see the map key). Hover over a country to see its breed count, then click to view the breed names, photos, and descriptions."),
+        p("Explore dog breeds by country of origin. ..."),   # keep your full text
         
         dog_map, 
         p(em("Data reflects breeds officially recognized by the Fédération Cynologique Internationale")), #map caption
-      
-      
-      h2("Top 10 Most Popular Dog Breeds Over Time"),
-      
-      p("Press the play button or use the slider to see how the top 10 most popular dog breeds have shifted over time!"), #slider caption
-     
-      # play button specifications - set button size, color, and center in the page 
-      tags$style(HTML("
-                      .slider-animate-container { text-align: center !important; width: 100%; }
-                      .slider-animate-button { font-size: 36px !important; padding: 6px 14px; }
-                      a.slider-animate-button, a.slider-animate-button * { color: #FF7F00 !important; }
-                      ")),
-      
-      sliderInput(
-        "breed_year", "Year",
-        min = min(breed_years), max = max(breed_years), value = min(breed_years),
-        step = 1, sep = "", width = "100%",
-        animate = animationOptions(interval = 900)   # adds a play button
-      ),
-      plotOutput("breed_plot", height = "800px")
+        
+        h2("Top 10 Most Popular Dog Breeds Over Time"),
+        
+        p("Press the play button or use the slider to see how the top 10 most popular dog breeds have shifted over time!"), #slider caption
+        
+        # play button specifications - set button size, color, and center in the page 
+        tags$style(HTML("
+                  .slider-animate-container { text-align: center !important; width: 100%; }
+                  .slider-animate-button { font-size: 36px !important; padding: 6px 14px; }
+                  a.slider-animate-button, a.slider-animate-button * { color: #FF7F00 !important; }
+                  ")),
+        
+        sliderInput(
+          "breed_year", "Year",
+          min = min(breed_years), max = max(breed_years), value = min(breed_years),
+          step = 1, sep = "", width = "100%",
+          animate = animationOptions(interval = 900)   # adds a play button
+        ),
+        
+        # put line graph and legend in separate columns
+        fluidRow(
+          column(9, plotOutput("breed_plot", height = "550px")),
+          column(3, breed_legend)
+        )
       )
-      
-
-      
-      
-      
