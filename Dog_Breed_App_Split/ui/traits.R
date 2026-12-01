@@ -248,21 +248,11 @@ library(rnaturalearth)
      
       # play button specifications - set button size, color, and center in the page 
       tags$style(HTML("
-                      .slider-animate-container {
-                      text-align: center !important;
-                      width: 100%;
-                      }
-                      .slider-animate-button {
-                      font-size: 36px !important;
-                      padding: 6px 14px;
-                      }
-                      div.slider-animate-container a.slider-animate-button,
-                      div.slider-animate-container a.slider-animate-button *,
-                      div.slider-animate-container a.slider-animate-button *::before {
-                      color: #FF7F00 !important;
-                      fill: #FF7F00 !important;
-                      }
+                      .slider-animate-container { text-align: center !important; width: 100%; }
+                      .slider-animate-button { font-size: 36px !important; padding: 6px 14px; }
+                      a.slider-animate-button, a.slider-animate-button * { color: #FF7F00 !important; }
                       ")),
+      
       sliderInput(
         "breed_year", "Year",
         min = min(breed_years), max = max(breed_years), value = min(breed_years),
