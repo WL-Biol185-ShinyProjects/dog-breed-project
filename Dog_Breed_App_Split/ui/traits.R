@@ -8,7 +8,7 @@ library(readr)
 library(sf)
 library(rnaturalearth)
       
-      # Code for interactive dog breed world map 
+ # Code for interactive dog breed world map 
       fci_breeds_clean <- read_csv("Data/fci_breeds_clean.csv")
       
       cat(
@@ -43,7 +43,8 @@ library(rnaturalearth)
           distinct(breed, .keep_all = TRUE)
       } else {
         breed_descriptions <- tibble::tibble(
-          breed = character(), description = character()
+          breed = character(),
+          description = character()
         )
       }
       
@@ -200,7 +201,7 @@ library(rnaturalearth)
       library(stringr)
       
       breed_rank_raw <- read_csv("Data/breed_rank_all.csv",
-                                 na = c("", "NA"), show_col_types = FALSE)
+                        na = c("", "NA"), show_col_types = FALSE)
       
       # clean naming conventions, example "Retrievers (Labrador)" -> "Labrador Retriever"
       clean_rank_breed <- function(x) {
@@ -208,11 +209,12 @@ library(rnaturalearth)
         ifelse(!is.na(m[, 1]), paste(m[, 3], m[, 2]), x)
       }
       
+      # slider specifications 
       breed_top10 <- breed_rank_raw %>%
         select(Breed, ends_with("Rank")) %>%
         pivot_longer(-Breed, names_to = "year", values_to = "rank") %>%
         mutate(year = parse_number(year), Breed = clean_rank_breed(Breed)) %>%
-        mutate(Breed = recode(Breed, "German Shepherd Dogs" = "German Shepherd")) %>%   # <- NEW LINE
+        mutate(Breed = recode(Breed, "German Shepherd Dogs" = "German Shepherd")) %>%   
         filter(!is.na(rank), rank <= 10) %>%
         arrange(Breed, year) %>%
         group_by(Breed) %>%
@@ -224,7 +226,7 @@ library(rnaturalearth)
       
       # one fixed color per breed so colors don't change as the slider moves
       breed_pal <- setNames(scales::hue_pal()(n_distinct(breed_top10$Breed)),
-                            unique(breed_top10$Breed))
+                   unique(breed_top10$Breed))
     
       
       # TRAITS & TRENDS PAGE -------------------------
@@ -233,16 +235,16 @@ library(rnaturalearth)
         tabName = "traits",
         
         h1("Traits & Trends"),
-        
+        # map caption
         p("Explore dog breeds by country of origin. Colored countries have recorded breeds; their colors indicate continent (see the map key). Hover over a country to see its breed count, then click to view the breed names, photos, and descriptions."),
         
         dog_map, 
-        p(em("Data reflects breeds officially recognized by the Fédération Cynologique Internationale")),
+        p(em("Data reflects breeds officially recognized by the Fédération Cynologique Internationale")), #map caption
       
       
       h2("Top 10 Most Popular Dog Breeds Over Time"),
       
-      p("Use the slider to navigate between years and see how the top 10 most popular dog breeds have shifted over time!"),
+      p("Use the slider to navigate between years and see how the top 10 most popular dog breeds have shifted over time!"), #slider caption
       sliderInput(
         "breed_year", "Year",
         min = min(breed_years), max = max(breed_years), value = min(breed_years),
