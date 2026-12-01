@@ -249,7 +249,7 @@ library(rnaturalearth)
       # changing the size of the animation play button and centering it in the page 
       tags$style(HTML(
         ".slider-animate-button { font-size: 36px !important; padding: 6px 14px; } 
-        .slider-animate-container { text-align: center !important; }"
+        .slider-animate-container { text-align: center !important; width: 100%;}"
         )),
        
       sliderInput(
