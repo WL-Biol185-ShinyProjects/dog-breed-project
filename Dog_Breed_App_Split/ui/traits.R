@@ -249,7 +249,7 @@ library(rnaturalearth)
       # changing the size of the animation play button 
       tags$style(HTML(
          ".slider-animate-button 
-         { font-size: 72px !important;
+         { font-size: 50px !important;
          padding: 6px 14px;
          }"
          )),
