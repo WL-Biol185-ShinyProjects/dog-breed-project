@@ -1,6 +1,14 @@
+# DOG BREED POPULARITY SLIDER 
+# this will be a slider feature showing the top 10 most popular dog breeds each year - x axis shows year, y axis shows breed rank
+
+#Packages for popularity slider 
+library(ggplot2)
+library(stringr)
+
 output$breed_plot <- renderPlot({
   d <- filter(breed_top10, year <= input$breed_year)
   
+  # popularity plot specifications 
   ggplot(d, aes(x = year, y = rank)) +
     geom_path(aes(group = grp, colour = Breed), linewidth = 1.2, alpha = 0.5) +
     geom_point(aes(fill = Breed), shape = 21, size = 23,
@@ -14,7 +22,7 @@ output$breed_plot <- renderPlot({
     scale_colour_manual(values = breed_pal) +
     scale_fill_manual(values = breed_pal) +
     guides(colour = "none", fill = "none") +
-    labs(x = "Year", y = "Dog Breed Popularity Rank") +
+    labs(x = "Year", y = "Dog Breed Popularity Rank") + # x axis and y axis labels
     theme_minimal(base_size = 14) +
     theme(panel.grid.minor = element_blank())
 })

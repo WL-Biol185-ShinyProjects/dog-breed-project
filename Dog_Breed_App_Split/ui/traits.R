@@ -193,8 +193,8 @@ library(rnaturalearth)
         )
       
   
-      # BREED RANK FEATURE
-      # this will be a slider feature showing the top 10 most popular dog breeds each year - x axis shows year, y axis shows breed rank
+# DOG BREED POPULARITY SLIDER
+# this will be an interactive slider feature showing the top 10 most popular dog breeds each year - x axis shows year, y axis shows breed rank
       
       #Packages for popularity slider 
       library(ggplot2)
