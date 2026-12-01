@@ -231,19 +231,6 @@ library(rnaturalearth)
       
       # TRAITS & TRENDS PAGE -------------------------
       
-      # define legend map for popularity line graph
-      breed_legend <- div(
-        style = "border:2px solid #75462F; border-radius:10px; padding:12px 16px; background:white;",
-        h4("Breed", style = "font-weight:bold; margin-top:0;"),
-        lapply(sort(names(breed_pal)), function(b) {
-          div(
-            style = "display:flex; align-items:center; margin-bottom:6px;",
-            span(style = paste0("display:inline-block; width:28px; height:5px; border-radius:3px; margin-right:8px; background:", breed_pal[[b]], ";")),
-            b
-          )
-        })
-      )
-      
       #add features to page 
       tabItem(
         tabName = "traits",
@@ -276,6 +263,8 @@ library(rnaturalearth)
         # put line graph and legend in separate columns
         fluidRow(
           column(9, plotOutput("breed_plot", height = "550px")),
-          column(3, breed_legend)
-        )
+          fluidRow(
+            column(9, plotOutput("breed_plot", height = "550px")),
+            column(3, uiOutput("breed_legend"))
+          ))
       )

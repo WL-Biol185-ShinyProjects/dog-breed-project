@@ -24,3 +24,16 @@ output$breed_plot <- renderPlot({
            legend.position = "none")
 })
 
+output$breed_legend <- renderUI({
+  div(
+    style = "border:2px solid #75462F; border-radius:10px; padding:12px 16px; background:white; color:#202124;",
+    h4("Breed", style = "font-weight:bold; margin-top:0; color:#202124;"),
+    lapply(sort(names(breed_pal)), function(b) {
+      div(
+        style = "display:flex; align-items:center; margin-bottom:6px;",
+        span(style = paste0("display:inline-block; width:28px; height:5px; border-radius:3px; margin-right:8px; background:", breed_pal[[b]], ";")),
+        b
+      )
+    })
+  )
+})
