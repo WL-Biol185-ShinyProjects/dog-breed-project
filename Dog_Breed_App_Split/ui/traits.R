@@ -7,10 +7,6 @@ library(tidyr)
 library(readr)
 library(sf)
 library(rnaturalearth)
-
-#Packages for popularity slider 
-library(ggplot2)
-library(stringr)
       
       # Code for interactive dog breed world map 
       fci_breeds_clean <- read_csv("Data/fci_breeds_clean.csv")
@@ -30,13 +26,13 @@ library(stringr)
         "\n"
       )
       
-      
+      # add images for each breed from breed_images.csv file
       map_breed_images <- read_csv(
         "Data/breed_images.csv",
         show_col_types = FALSE
       )
 
-      # EDITABLE DESCRIPTIONS: change the second column in this CSV whenever needed.
+      # add descriptions for each dog breed that appears when you hover over a country. Data comes for breed_descriptions.csv; second column in csv file can be edited whenever without effecting the code. 
       # The map still opens if the description CSV has not been added yet.
       if (file.exists("Data/breed_descriptions.csv")) {
         breed_descriptions <- read_csv(
@@ -59,6 +55,7 @@ library(stringr)
         left_join(breed_descriptions, by = "breed") %>%
         separate_rows(country, sep = ",\\s*") %>%
         mutate(
+          #manually clean some country names from the fci_breeds_clean dataset to match the country names on the map so all data shows up 
           country = toupper(trimws(country)),
           country = recode(country,
                            "GREAT BRITAIN"       = "UNITED KINGDOM",
@@ -196,12 +193,16 @@ library(stringr)
       
   
       # BREED RANK FEATURE
-      # this should be a slider feature showing the top 10 most popular dog breeds each year - x axis shows year, y axis shows breed rank
+      # this will be a slider feature showing the top 10 most popular dog breeds each year - x axis shows year, y axis shows breed rank
+      
+      #Packages for popularity slider 
+      library(ggplot2)
+      library(stringr)
       
       breed_rank_raw <- read_csv("Data/breed_rank_all.csv",
                                  na = c("", "NA"), show_col_types = FALSE)
       
-      # "Retrievers (Labrador)" -> "Labrador Retriever"
+      # clean naming conventions, example "Retrievers (Labrador)" -> "Labrador Retriever"
       clean_rank_breed <- function(x) {
         m <- str_match(x, "^(.*?)s? \\((.*)\\)$")
         ifelse(!is.na(m[, 1]), paste(m[, 3], m[, 2]), x)
