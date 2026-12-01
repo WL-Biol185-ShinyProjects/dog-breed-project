@@ -27,7 +27,7 @@ output$breed_plot <- renderPlot({
 output$breed_legend <- renderUI({
   div(
     style = "border:2px solid #75462F; border-radius:10px; padding:12px 16px; background:white; color:#202124;",
-    h4("Breed", style = "font-weight:bold; margin-top:0; color:#202124;"),
+    h4("Key", style = "font-weight:bold; margin-top:0; color:#202124;"),
     lapply(sort(names(breed_pal)), function(b) {
       div(
         style = "display:flex; align-items:center; margin-bottom:6px;",
