@@ -224,9 +224,22 @@ library(rnaturalearth)
       
       breed_years <- sort(unique(breed_top10$year))
       
-      # one fixed color per breed so colors don't change as the slider moves
-      breed_pal <- setNames(scales::hue_pal()(n_distinct(breed_top10$Breed)),
-                   unique(breed_top10$Breed))
+      # muted colors based on each breed's typical coat
+      coat_cols <- c(
+        "Labrador Retriever"         = "#D8BE82",  # yellow lab
+        "Golden Retriever"           = "#C4894A",  # golden
+        "German Shepherd"            = "#7A5C3E",  # saddle brown
+        "Beagles"                    = "#B98B66",  # tan
+        "Bulldogs"                   = "#D3B5A0",  # fawn
+        "Yorkshire Terriers"         = "#6F87A0",  # steel blue
+        "Boxers"                     = "#B25E3F",  # red fawn
+        "Poodles"                    = "#8E8E96",  # silver
+        "Rottweilers"                = "#3E3A39",  # black
+        "Dachshunds"                 = "#8B3A2E",  # red chestnut
+        "French Bulldogs"            = "#A39A8E",  # brindle gray
+        "German Shorthaired Pointer" = "#6B4A3A",  # liver
+        "Pembroke Welsh Corgis"      = "#E0A060"   # sable orange
+      )
     
       
       # TRAITS & TRENDS PAGE -------------------------
