@@ -138,28 +138,32 @@ tabItem(
     column(
       width = 6,
       tags$img(
-        src = "home/am2.png",
+        src = "home/ermmm.png",
         class = "heart-image",
         alt = "am"
       )
     ),
-    column(
-      width = 6,
-      tags$img(
-        src = "home/malt2.png",
-        class = "heart-image",
-        alt = "malt"
-      )
-    )
-  ),
+   
   
   # STARCH DIGESTION SECTION
   
   p(
     class = "home-text",
-    "Dogs have a higher expression of amylase and maltase
-    (MGAM) mRNA than wolves, enzymes which play a crucial role
-    in breaking down starch!"
+    "Figure 1. Maltase and Amylase Activity in Wolves and Dogs 
+
+a. Dogs (red) generally exhibit greater MGAM mRNA expression levels than wolves (blue). MRNA provides instructions for protein production. MGAM mRNA, specifically, can be translated into the protein, maltase-glucoamylase (MGAM).  
+
+b. Dogs (red) generally exhibit greater serum MGAM activity. MGAM completes the second step of starch breakdown. 
+
+Together, these figures indicate that natural selection through the domestication process favored better starch processing in dogs. Thanks to some powerful enzymes, your furry friend can now get the nutrients they need from their daily bowl of kibble. 
+
+ 
+
+c. In the histogram above, the majority of wolves (blue) are clustered around 2 copies of the AMY2B amylase gene, where dogs (red) have a much wider distribution of copies, with a cluster between 8 and 18. This suggests that the average dog has many more copies of the amylase gene than the average wolf. Genes contain the basic information needed to produce proteins, in this case amylase.  
+
+d. Figure D measures pancreatic mRNA expression of the amylase gene. MRNA provides chemical instructions for producing protein, so higher expression levels in all dogs (red) sampled reinforce greater amylase expression in dogs.  
+
+e. Figure E completes the picture; dogs (red) exhibit universally higher blood amylase activity. Higher amylase activity means dogs have greater capacity to process starch.  "
   ),
   
   # GIF
