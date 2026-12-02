@@ -226,20 +226,26 @@ library(rnaturalearth)
       
       # muted colors based on each breed's typical coat
       coat_cols <- c(
-        "Labrador Retriever"         = "#D8BE82",  # yellow lab
-        "Golden Retriever"           = "#C4894A",  # golden
-        "German Shepherd"            = "#7A5C3E",  # saddle brown
-        "Beagles"                    = "#B98B66",  # tan
-        "Bulldogs"                   = "#D3B5A0",  # fawn
-        "Yorkshire Terriers"         = "#6F87A0",  # steel blue
-        "Boxers"                     = "#B25E3F",  # red fawn
-        "Poodles"                    = "#8E8E96",  # silver
-        "Rottweilers"                = "#3E3A39",  # black
-        "Dachshunds"                 = "#8B3A2E",  # red chestnut
-        "French Bulldogs"            = "#A39A8E",  # brindle gray
-        "German Shorthaired Pointer" = "#6B4A3A",  # liver
-        "Pembroke Welsh Corgis"      = "#E0A060"   # sable orange
+        "Labrador Retriever"         = "#D8BE82",
+        "Golden Retriever"           = "#C4894A",
+        "German Shepherd"            = "#7A5C3E",
+        "Beagles"                    = "#B98B66",
+        "Bulldogs"                   = "#D3B5A0",
+        "Yorkshire Terriers"         = "#6F87A0",
+        "Boxers"                     = "#B25E3F",
+        "Poodles"                    = "#8E8E96",
+        "Rottweilers"                = "#3E3A39",
+        "Dachshunds"                 = "#8B3A2E",
+        "French Bulldogs"            = "#A39A8E",
+        "German Shorthaired Pointer" = "#6B4A3A",
+        "Pembroke Welsh Corgis"      = "#E0A060"
       )
+      
+      # muted gray-brown fallback for any breed not listed above
+      breeds_in_data <- unique(breed_top10$Breed)
+      breed_pal <- setNames(rep("#9A8F85", length(breeds_in_data)), breeds_in_data)
+      matched <- intersect(names(coat_cols), breeds_in_data)
+      breed_pal[matched] <- coat_cols[matched]
     
       
       # TRAITS & TRENDS PAGE -------------------------
@@ -273,7 +279,6 @@ library(rnaturalearth)
           animate = animationOptions(interval = 900)   # adds a play button
         ),
         
-        plotOutput("breed_plot", height = "550px"),
-        uiOutput("breed_legend")
+        plotOutput("breed_plot", height = "600px")
       )
       
