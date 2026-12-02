@@ -6,37 +6,37 @@ library(ggplot2)
 library(stringr)
 
 output$breed_plot <- renderPlot({
-  d <- filter(breed_top10, year <= input$breed_year)
+  all_breeds <- sort(names(breed_pal))   # every breed that is ever in the top 10
   
-  # popularity plot specifications 
-  ggplot(d, aes(x = year, y = rank, colour = Breed)) +
-    geom_line(aes(group = grp), linewidth = 2.5) +
-    geom_point(size = 4) +
-    scale_x_continuous(breaks = breed_years,
-                       limits = c(min(breed_years), max(breed_years))) +
-    scale_y_reverse(breaks = 1:10, limits = c(10.5, 0.5)) +   # rank 1 at the top
-    scale_colour_manual(values = breed_pal, name = "Breed") +
-    labs(x = "Year", y = "Dog Breed Popularity Rank") +        # x axis and y axis labels
+  # one row per breed; breeds outside this year's top 10 get a bar height of 0
+  d <- tibble(Breed = factor(all_breeds, levels = all_breeds)) %>%
+    left_join(
+      breed_top10 %>%
+        filter(year == input$breed_year) %>%
+        mutate(Breed = factor(Breed, levels = all_breeds)) %>%
+        select(Breed, rank),
+      by = "Breed"
+    ) %>%
+    mutate(height = ifelse(is.na(rank), 0, 11 - rank),   # rank 1 = tallest bar
+           label  = ifelse(is.na(rank), "", paste0("#", rank)))
+  
+  ggplot(d, aes(x = Breed, y = height, fill = Breed)) +
+    geom_col(width = 0.7) +
+    geom_text(aes(label = label), vjust = -0.5, fontface = "bold", size = 5) +
+    scale_y_continuous(breaks = 0:10,
+                       labels = c("", paste0("#", 10:1)),   # axis reads as rank
+                       limits = c(0, 11)) +
+    scale_fill_manual(values = breed_pal) +
+    labs(x = "Dog Breed", y = "Dog Breed Popularity Rank",
+         title = paste("Top 10 most popular breeds,", input$breed_year)) +
     theme_minimal(base_size = 14) +
     theme(panel.grid.minor = element_blank(),
-                axis.title = element_text(face = "bold"),            # bold axis text
-                axis.text  = element_text(face = "bold"),            # bold axis text
-           legend.position = "none")
+          panel.grid.major.x = element_blank(),
+          axis.title = element_text(face = "bold"),
+          axis.text  = element_text(face = "bold"),
+          axis.text.x = element_text(angle = 45, hjust = 1),
+          plot.title = element_text(face = "bold", hjust = 0.5),
+          legend.position = "none")
 })
 
-output$breed_legend <- renderUI({
-  div(
-    style = "box-sizing:border-box; width:100%; margin-top:10px; border-radius:10px; padding:12px 16px; background:white; color:#202124;",
-    h4("Key", style = "font-weight:bold; margin-top:0; color:#202124;"),
-    div(
-      style = "display:grid; grid-template-columns:repeat(auto-fill, minmax(190px, 1fr)); gap:6px 16px;",
-      lapply(sort(names(breed_pal)), function(b) {
-        div(
-          style = "display:flex; align-items:center;",
-          span(style = paste0("display:inline-block; flex:0 0 28px; height:5px; border-radius:3px; margin-right:8px; background:", breed_pal[[b]], ";")),
-          b
-        )
-      })
-    )
-  )
-})
+
