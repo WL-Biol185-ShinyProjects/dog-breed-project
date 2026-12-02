@@ -63,9 +63,33 @@
    ---------------------------------------------------------- */
 
 body {
+
+  /* Use a clean, modern system font */
+  font-family: -apple-system, BlinkMacSystemFont,
+               "Segoe UI", Roboto, sans-serif;
+
   color: var(--text-primary);
   font-size: 15px;
   line-height: 1.6;
+}
+
+/* Give all headings consistent typography */
+
+h1, h2, h3, h4 {
+
+  font-family: inherit;
+  font-weight: 600;
+  color: var(--forest);
+  letter-spacing: -0.4px;
+}
+
+
+/* Make page titles more prominent */
+
+.content-wrapper h1 {
+
+  font-size: 32px;
+  margin-bottom: 12px;
 }
 
 
@@ -561,4 +585,937 @@ h1, h2, h3, h4 {
   font-weight: inherit;
 }
 
+/* ==========================================================
+   11. BREED EXPLORER - QUICK FACT BOXES
+   ==========================================================
 
+   These rules make the Quick Facts boxes responsive
+   and prevent text from being cut off on smaller screens.
+   ========================================================== */
+
+
+/* ----------------------------------------------------------
+   BOX CONTAINERS
+   ---------------------------------------------------------- */
+
+.small-box {
+
+  /* Allow the box to grow if text takes multiple lines */
+  min-height: 115px;
+  height: auto;
+
+  /* Round the corners to match the rest of the website */
+  border-radius: 8px;
+
+  /* Keep the box within its assigned column */
+  max-width: 100%;
+}
+
+
+/* ----------------------------------------------------------
+   MAIN VALUES
+   ---------------------------------------------------------- */
+
+.small-box .inner h3 {
+
+  /* Reduce the default oversized text */
+  font-size: 22px;
+
+  /* Allow longer values to wrap onto another line */
+  white-space: normal;
+
+  /* Prevent long text from overflowing */
+  overflow-wrap: anywhere;
+
+  /* Leave some room for the decorative icon */
+  padding-right: 30px;
+
+  /* Improve spacing between lines */
+  line-height: 1.3;
+}
+
+
+/* ----------------------------------------------------------
+   BOX SUBTITLES
+   ---------------------------------------------------------- */
+
+.small-box .inner p {
+
+  /* Keep labels readable without taking too much space */
+  font-size: 14px;
+
+  /* Allow longer labels to wrap */
+  white-space: normal;
+}
+
+
+/* ----------------------------------------------------------
+   DECORATIVE ICONS
+   ---------------------------------------------------------- */
+
+.small-box .icon {
+
+  /* Make icons less visually dominant */
+  font-size: 55px;
+
+  /* Keep icons subtle behind the text */
+  opacity: 0.35;
+}
+
+/* ==========================================================
+   12. BREED EXPLORER - QUICK FACT BOX COLORS
+   ========================================================== */
+
+
+/* Target the four Quick Facts boxes using their unique IDs.
+   This prevents the styling from affecting other pages. */
+
+#breed_group_box .small-box,
+#breed_lifespan_box .small-box,
+#breed_weight_box .small-box,
+#breed_height_box .small-box {
+
+  /* Override the default blue with a soft sage background */
+  background-color: #F0F3EE !important;
+
+  /* Use our existing website text color */
+  color: var(--forest) !important;
+
+  /* Match the appearance of our other cards */
+  border: 1px solid var(--stone);
+  border-radius: 12px;
+
+  /* Add a subtle shadow */
+  box-shadow: 0 3px 14px rgba(35, 50, 40, 0.05);
+}
+
+
+/* Change the color of the main values */
+
+.small-box .inner h3 {
+  color: var(--forest) !important;
+  font-weight: 600;
+}
+
+
+/* Change the color of the labels below the values */
+
+.small-box .inner p {
+  color: var(--text-secondary) !important;
+}
+
+
+/* Change the color of the decorative icons */
+
+.small-box .icon {
+  color: var(--sage) !important;
+  opacity: 0.25;
+}
+
+
+/* Prevent the icons from growing when hovered over */
+
+.small-box:hover .icon {
+  font-size: 55px;
+}
+
+/* ==========================================================
+   13. BREED EXPLORER - PROFILE CARD
+   ========================================================== */
+
+
+/* MAIN PROFILE CONTAINER ---------------------------------- */
+
+.breed-profile-card {
+
+  /* Match the white cards used throughout the app */
+  background-color: var(--surface);
+
+  /* Create a subtle boundary around the profile */
+  border: 1px solid var(--stone);
+  border-radius: 16px;
+
+  /* Add breathing room inside the card */
+  padding: 28px;
+
+  /* Separate the card from other sections */
+  margin-top: 24px;
+  margin-bottom: 28px;
+
+  /* Add a subtle shadow for depth */
+  box-shadow: 0 3px 14px rgba(35, 50, 40, 0.05);
+}
+
+
+/* PHOTO COLUMN -------------------------------------------- */
+
+.breed-photo-column img {
+
+  /* Make the photo fill its available column */
+  width: 100% !important;
+  max-width: 100% !important;
+
+  /* Maintain a consistent photo shape */
+  aspect-ratio: 4 / 5;
+  height: auto !important;
+
+  /* Crop the photo without stretching it */
+  object-fit: cover;
+
+  /* Override the existing inline image styling */
+  border-radius: 12px !important;
+  margin: 0 !important;
+  box-shadow: none !important;
+}
+
+
+/* BREED INFORMATION COLUMN -------------------------------- */
+
+.breed-info-column {
+
+  /* Create separation between the photo and text */
+  padding: 8px 24px;
+}
+
+
+/* SMALL LABEL ABOVE BREED NAME ---------------------------- */
+
+.breed-eyebrow {
+
+  color: var(--sage);
+  font-size: 11px;
+  font-weight: 700;
+
+  /* Increase spacing between letters */
+  letter-spacing: 2px;
+
+  margin-bottom: 8px;
+}
+
+
+/* MAIN BREED NAME ----------------------------------------- */
+
+.breed-profile-title {
+
+  color: var(--forest);
+  font-size: 32px;
+  font-weight: 600;
+
+  /* Remove unnecessary default heading spacing */
+  margin-top: 0;
+  margin-bottom: 16px;
+}
+
+
+/* SUBSECTION HEADINGS ------------------------------------- */
+
+.breed-info-column h4 {
+
+  color: var(--forest);
+  font-size: 17px;
+  font-weight: 600;
+
+  margin-top: 24px;
+  margin-bottom: 10px;
+}
+
+
+/* BREED DESCRIPTION --------------------------------------- */
+
+.breed-profile-description {
+
+  /* Comfortable reading size and line spacing */
+  font-size: 15px;
+  line-height: 1.8;
+
+  color: var(--text-primary);
+}
+
+
+/* TEMPERAMENT --------------------------------------------- */
+
+.breed-temperament {
+
+  /* Highlight temperament using a soft green background */
+  background-color: #F0F3EE;
+  color: var(--forest);
+
+  border-radius: 8px;
+  padding: 12px 16px;
+
+  font-size: 14px;
+  font-weight: 500;
+}
+
+
+/* ENLARGE PHOTO BUTTON ------------------------------------ */
+
+.breed-photo-button {
+
+  /* Replace the default Shiny button appearance */
+  background-color: var(--surface);
+  color: var(--forest);
+
+  border: 1px solid var(--stone);
+  border-radius: 8px;
+
+  /* Make the button span the photo's width */
+  width: 100%;
+
+  padding: 10px 16px;
+  margin-top: 12px;
+
+  font-size: 13px;
+  font-weight: 500;
+
+  /* Smooth transition when hovering */
+  transition: background-color 0.2s ease;
+}
+
+
+/* Change the button color when hovered */
+
+.breed-photo-button:hover {
+
+  background-color: #F0F3EE;
+  color: var(--forest);
+  border-color: var(--sage);
+}
+
+
+/* SUBTLE HORIZONTAL DIVIDER ------------------------------- */
+
+.breed-profile-card hr {
+
+  border: 0;
+  border-top: 1px solid var(--stone);
+
+  margin: 18px 0;
+}
+
+
+/* RESPONSIVE STYLING -------------------------------------- */
+
+/* When the browser becomes narrower, reduce padding
+   and allow the photo and information to stack. */
+
+@media (max-width: 991px) {
+
+  .breed-profile-card {
+    padding: 18px;
+  }
+
+  .breed-info-column {
+    padding: 24px 15px 8px;
+  }
+
+  .breed-profile-title {
+    font-size: 26px;
+  }
+
+  .breed-photo-column img {
+    aspect-ratio: 4 / 3;
+  }
+}
+
+/* ==========================================================
+   14. GLOBAL BUTTON STYLING
+   ========================================================== */
+
+
+/* Style standard buttons throughout the website */
+
+.content-wrapper .btn-default {
+
+  /* White background with forest green text */
+  background-color: var(--surface);
+  color: var(--forest);
+
+  /* Replace the default gray border */
+  border: 1px solid var(--stone);
+  border-radius: 8px;
+
+  /* Make buttons more comfortable to click */
+  padding: 10px 18px;
+
+  font-size: 14px;
+  font-weight: 600;
+
+  /* Smooth transition between normal and hover states */
+  transition: background-color 0.2s ease,
+              border-color 0.2s ease;
+}
+
+
+/* Change the button appearance when hovered */
+
+.content-wrapper .btn-default:hover {
+
+  background-color: #F0F3EE;
+  color: var(--forest);
+  border-color: var(--sage);
+}
+
+
+/* Style primary action buttons */
+
+.content-wrapper .btn-primary,
+.content-wrapper .btn-success {
+
+  background-color: var(--forest);
+  border-color: var(--forest);
+  color: white;
+
+  border-radius: 8px;
+  padding: 10px 20px;
+
+  font-weight: 600;
+}
+
+
+/* Slightly lighten primary buttons when hovered */
+
+.content-wrapper .btn-primary:hover,
+.content-wrapper .btn-success:hover {
+
+  background-color: var(--sage);
+  border-color: var(--sage);
+  color: white;
+}
+
+/* ==========================================================
+   15. DROPDOWN AND INPUT STYLING
+   ========================================================== */
+
+
+/* Style standard dropdowns and Selectize dropdowns */
+
+.content-wrapper .form-control,
+.content-wrapper .selectize-input {
+
+  background-color: var(--surface);
+
+  /* Match the rest of our card styling */
+  border: 1px solid var(--stone);
+  border-radius: 8px;
+
+  /* Give the text more breathing room */
+  padding: 12px 14px;
+  min-height: 44px;
+
+  font-size: 14px;
+  color: var(--text-primary);
+
+  /* Remove the default inset shadow */
+  box-shadow: none;
+}
+
+
+/* Highlight the dropdown when the user interacts with it */
+
+.content-wrapper .selectize-input.focus,
+.content-wrapper .form-control:focus {
+
+  border-color: var(--sage);
+
+  /* Subtle green outline */
+  box-shadow: 0 0 0 3px rgba(100, 123, 104, 0.12);
+}
+
+
+/* Style the menu that opens below the dropdown */
+
+.content-wrapper .selectize-dropdown {
+
+  background-color: var(--surface);
+
+  border: 1px solid var(--stone);
+  border-radius: 8px;
+
+  box-shadow: 0 4px 16px rgba(35, 50, 40, 0.08);
+}
+
+
+/* Add spacing between individual dropdown options */
+
+.content-wrapper .selectize-dropdown .option {
+
+  padding: 10px 14px;
+}
+
+
+/* Highlight the currently hovered option */
+
+.content-wrapper .selectize-dropdown .active {
+
+  background-color: #F0F3EE;
+  color: var(--forest);
+}
+
+/* ==========================================================
+   16. GLOBAL CONTENT WIDTH AND SPACING
+   ========================================================== */
+
+
+/* Prevent pages from becoming excessively wide */
+
+.content-wrapper .content {
+
+  /* Maximum width on large desktop monitors */
+  max-width: 1440px;
+
+  /* Center the content within the available space */
+  margin-left: auto;
+  margin-right: auto;
+
+  /* Consistent spacing around each page */
+  padding: 32px;
+}
+
+
+/* Reduce padding when using a smaller browser window */
+
+@media (max-width: 991px) {
+
+  .content-wrapper .content {
+    padding: 20px;
+  }
+}
+
+
+/* Reduce padding further on mobile devices */
+
+@media (max-width: 576px) {
+
+  .content-wrapper .content {
+    padding: 14px;
+  }
+}
+
+/* ==========================================================
+   17. SIDEBAR NAVIGATION REFINEMENTS
+   ========================================================== */
+
+
+/* Add space around individual navigation links */
+
+.skin-green .sidebar-menu > li {
+
+  margin: 5px 10px;
+}
+
+
+/* Give navigation links a softer, modern appearance */
+
+.skin-green .sidebar-menu > li > a {
+
+  border-radius: 8px;
+
+  padding: 13px 14px;
+
+  font-size: 14px;
+
+  transition: background-color 0.2s ease;
+}
+
+
+/* Highlight the page the user is currently viewing */
+
+.skin-green .sidebar-menu > li.active > a {
+
+  background-color: var(--forest);
+
+  border-left: 3px solid var(--tan);
+
+  color: white;
+}
+
+
+/* Use the warm tan accent for the active page icon */
+
+.skin-green .sidebar-menu > li.active > a > i {
+
+  color: var(--tan);
+}
+
+
+/* Highlight other navigation links when hovered */
+
+.skin-green .sidebar-menu > li:hover > a {
+
+  background-color: #506B59;
+  color: white;
+}
+
+
+/* Keep the original compact layout when collapsed */
+
+@media (min-width: 768px) {
+
+  .sidebar-collapse .sidebar-menu > li {
+    margin: 0;
+  }
+
+  .sidebar-collapse .sidebar-menu > li > a {
+    border-radius: 0;
+    padding: 12px 5px 12px 15px;
+  }
+}
+
+/* ==========================================================
+   18. QUESTIONNAIRE INPUT STYLING
+   ========================================================== */
+
+
+/* Style radio button and checkbox option containers */
+
+.content-wrapper .shiny-input-radiogroup .radio,
+.content-wrapper .shiny-input-checkboxgroup .checkbox {
+
+  background-color: var(--surface);
+
+  border: 1px solid var(--stone);
+  border-radius: 8px;
+
+  padding: 12px 14px;
+  margin-bottom: 8px;
+
+  transition: background-color 0.2s ease;
+}
+
+
+/* Highlight an option when hovered */
+
+.content-wrapper .shiny-input-radiogroup .radio:hover,
+.content-wrapper .shiny-input-checkboxgroup .checkbox:hover {
+
+  background-color: #F0F3EE;
+  border-color: var(--sage);
+}
+
+
+/* Replace the default blue selection indicator */
+
+.content-wrapper input[type="radio"],
+.content-wrapper input[type="checkbox"] {
+
+  accent-color: var(--forest);
+}
+
+
+/* Highlight the entire selected option */
+
+.content-wrapper .radio:has(input:checked),
+.content-wrapper .checkbox:has(input:checked) {
+
+  background-color: #F0F3EE;
+  border-color: var(--sage);
+}
+
+
+/* Make question labels more prominent */
+
+.content-wrapper .shiny-input-radiogroup > label,
+.content-wrapper .shiny-input-checkboxgroup > label {
+
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--forest);
+
+  margin-bottom: 12px;
+}
+
+/* ==========================================================
+   19. BREED EXPLORER - FINAL REFINEMENTS
+   ========================================================== */
+
+
+/* Keep longer descriptions comfortable to read */
+
+.breed-profile-description {
+
+  font-size: 15px;
+  line-height: 1.7;
+}
+
+
+/* Prevent breed photos from becoming excessively tall */
+
+.breed-photo-column img {
+
+  max-height: 460px;
+  object-fit: cover;
+}
+
+
+/* Give the profile card more separation from Quick Facts */
+
+.breed-profile-card {
+
+  margin-bottom: 32px;
+}
+
+
+/* Make the Quick Facts cards feel slightly more structured */
+
+#breed_group_box .small-box,
+#breed_lifespan_box .small-box,
+#breed_weight_box .small-box,
+#breed_height_box .small-box {
+
+  /* Small sage accent along the top of each card */
+  border-top: 3px solid var(--sage);
+}
+
+/* ==========================================================
+   20. QUESTIONNAIRE LAYOUT REFINEMENTS
+   ==========================================================
+
+   Improve the spacing and proportions of questionnaire
+   answer choices without changing their functionality.
+   ========================================================== */
+
+
+/* QUESTION WIDTH ------------------------------------------ */
+
+/* Shiny gives radio button groups a default width.
+   Override this so they fill their parent container. */
+
+.content-wrapper .shiny-input-radiogroup,
+.content-wrapper .shiny-input-checkboxgroup {
+
+  width: 100% !important;
+  max-width: 100%;
+}
+
+
+/* QUESTION HEADINGS --------------------------------------- */
+
+/* Add breathing room between the question and its answers. */
+
+.content-wrapper .shiny-input-radiogroup > label,
+.content-wrapper .shiny-input-checkboxgroup > label {
+
+  display: block;
+  margin-bottom: 18px;
+  line-height: 1.4;
+}
+
+
+/* ANSWER CHOICE CONTAINERS -------------------------------- */
+
+/* Make each answer box fill the available width. */
+
+.content-wrapper .shiny-input-radiogroup .radio,
+.content-wrapper .shiny-input-checkboxgroup .checkbox {
+
+  width: 100%;
+
+  /* Include padding and borders in the total width */
+  box-sizing: border-box;
+
+  /* Reduce the height of each answer box */
+  padding: 10px 14px;
+
+  /* Create consistent spacing between answers */
+  margin-top: 0;
+  margin-bottom: 10px;
+
+  border-radius: 8px;
+}
+
+
+/* ANSWER TEXT --------------------------------------------- */
+
+.content-wrapper .shiny-input-radiogroup .radio label,
+.content-wrapper .shiny-input-checkboxgroup .checkbox label {
+
+  /* Keep answer text readable but not oversized */
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 1.5;
+
+  /* Allow the label to fill the entire answer box */
+  display: block;
+  width: 100%;
+
+  /* Indicate that the answer is clickable */
+  cursor: pointer;
+}
+
+
+/* REMOVE EXTRA SPACE BELOW THE FINAL ANSWER ---------------- */
+
+.content-wrapper .shiny-input-radiogroup .radio:last-child,
+.content-wrapper .shiny-input-checkboxgroup .checkbox:last-child {
+
+  margin-bottom: 0;
+}
+
+
+/* SMALL SCREEN ADJUSTMENTS -------------------------------- */
+
+@media (max-width: 768px) {
+
+  .content-wrapper .shiny-input-radiogroup .radio,
+  .content-wrapper .shiny-input-checkboxgroup .checkbox {
+
+    padding: 10px 12px;
+  }
+}
+
+/* ==========================================================
+   21. REFERENCES PAGE STYLING
+   ==========================================================
+
+   These rules apply ONLY to the References tab.
+   They preserve all existing content and hyperlinks.
+   ========================================================== */
+
+
+/* PAGE WIDTH ---------------------------------------------- */
+
+/* Prevent the reference lists from stretching too far
+   across large computer screens. */
+
+#shiny-tab-references {
+
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+
+/* SECTION HEADINGS ---------------------------------------- */
+
+/* Give the two section titles consistent spacing. */
+
+#shiny-tab-references h1,
+#shiny-tab-references h2 {
+
+  font-size: 28px;
+  font-weight: 600;
+
+  margin-top: 24px;
+  margin-bottom: 16px;
+}
+
+
+/* REFERENCE LIST CONTAINERS ------------------------------- */
+
+/* Turn each existing bullet list into a white card. */
+
+#shiny-tab-references ul {
+
+  /* Remove the default bullet points */
+  list-style: none;
+
+  /* Use our existing website colors */
+  background-color: var(--surface);
+  border: 1px solid var(--stone);
+
+  /* Match the rounded corners of our other cards */
+  border-radius: 12px;
+
+  /* Add space inside and below each card */
+  padding: 6px 22px;
+  margin-bottom: 28px;
+
+  /* Subtle shadow consistent with other pages */
+  box-shadow: 0 3px 14px rgba(35, 50, 40, 0.05);
+}
+
+
+/* INDIVIDUAL REFERENCES ----------------------------------- */
+
+/* Separate each reference with a subtle horizontal line. */
+
+#shiny-tab-references li {
+
+  padding: 14px 0;
+  border-bottom: 1px solid var(--stone);
+
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+
+/* Remove the unnecessary line below the last reference. */
+
+#shiny-tab-references li:last-child {
+
+  border-bottom: none;
+}
+
+
+/* HYPERLINK APPEARANCE ------------------------------------ */
+
+/* Replace the default bright blue with forest green. */
+
+#shiny-tab-references li a {
+
+  color: var(--forest);
+  font-weight: 500;
+
+  text-decoration: none;
+
+  /* Allow the link to fill the available row */
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  /* Allow long reference names to wrap */
+  overflow-wrap: anywhere;
+
+  transition: color 0.2s ease;
+}
+
+
+/* Add a small arrow beside each link.
+   This is decorative and does not change the link itself. */
+
+#shiny-tab-references li a::after {
+
+  content: "\2197";
+
+  color: var(--sage);
+  font-size: 18px;
+
+  /* Push the arrow to the right side of the card */
+  margin-left: auto;
+  flex-shrink: 0;
+}
+
+
+/* Give users visual feedback when hovering over a link. */
+
+#shiny-tab-references li a:hover {
+
+  color: var(--sage);
+  text-decoration: underline;
+}
+
+
+/* Keep keyboard navigation visible. */
+
+#shiny-tab-references li a:focus-visible {
+
+  outline: 2px solid var(--sage);
+  outline-offset: 4px;
+  border-radius: 3px;
+}
+
+
+/* SMALL SCREEN ADJUSTMENTS -------------------------------- */
+
+/* Reduce padding when the browser window is narrow. */
+
+@media (max-width: 768px) {
+
+  #shiny-tab-references ul {
+    padding: 6px 14px;
+  }
+
+  #shiny-tab-references li {
+    padding: 12px 0;
+  }
+}

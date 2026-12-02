@@ -7,11 +7,9 @@ library(tidyr)
 library(readr)
 library(sf)
 library(rnaturalearth)
-# Packages for pawprint cursor
-library(htmlwidgets)
-library(htmltools)
+addResourcePath("sounds", "Data")
       
-      # Code for interactive dog breed world map 
+ # Code for interactive dog breed world map 
       fci_breeds_clean <- read_csv("Data/fci_breeds_clean.csv")
       
       cat(
@@ -29,13 +27,13 @@ library(htmltools)
         "\n"
       )
       
-      
+      # add images for each breed from breed_images.csv file
       map_breed_images <- read_csv(
         "Data/breed_images.csv",
         show_col_types = FALSE
       )
 
-      # EDITABLE DESCRIPTIONS: change the second column in this CSV whenever needed.
+      # add descriptions for each dog breed that appears when you hover over a country. Data comes for breed_descriptions.csv; second column in csv file can be edited whenever without effecting the code. 
       # The map still opens if the description CSV has not been added yet.
       if (file.exists("Data/breed_descriptions.csv")) {
         breed_descriptions <- read_csv(
@@ -46,7 +44,8 @@ library(htmltools)
           distinct(breed, .keep_all = TRUE)
       } else {
         breed_descriptions <- tibble::tibble(
-          breed = character(), description = character()
+          breed = character(),
+          description = character()
         )
       }
       
@@ -58,6 +57,7 @@ library(htmltools)
         left_join(breed_descriptions, by = "breed") %>%
         separate_rows(country, sep = ",\\s*") %>%
         mutate(
+          #manually clean some country names from the fci_breeds_clean dataset to match the country names on the map so all data shows up 
           country = toupper(trimws(country)),
           country = recode(country,
                            "GREAT BRITAIN"       = "UNITED KINGDOM",
@@ -134,8 +134,13 @@ library(htmltools)
         levels  = names(continent_cols)
       )
         # Map specifications 
-      dog_map <- leaflet(world_breeds) %>%
-        addTiles() %>%
+      dog_map <- leaflet(world_breeds,
+                         width = "100%", height = 750,
+                         options = leafletOptions(minZoom = 2)) %>%
+        addTiles(options = tileOptions(noWrap = TRUE)) %>%            # no repeated copies of the world
+        setView(lng = 10, lat = 25, zoom = 3) %>%                     # starting position and zoom
+        setMaxBounds(lng1 = -180, lat1 = -85,
+                     lng2 =  180, lat2 =  85) %>%                     # can't drag past the world's edges
         addPolygons(
           fillColor   = ~ifelse(is.na(breed_list), "grey", continent_pal(continent)),
           fillOpacity = 0.6,
@@ -193,21 +198,102 @@ library(htmltools)
           className = "dog-breed-map-key"
         )
       
-      dog_map <- dog_map %>% prependContent()
+  
+# DOG BREED POPULARITY SLIDER
+# this will be an interactive slider feature showing the top 10 most popular dog breeds each year - x axis shows year, y axis shows breed rank
       
-      # BREED RANK FEATURE
-      # this should be a slider feature showing the top 10 most popular dog breeds each year - x axis shows year, y axis shows breed rank
+      #Packages for popularity slider 
+      library(ggplot2)
+      library(stringr)
+      
+      breed_rank_raw <- read_csv("Data/breed_rank_all.csv",
+                        na = c("", "NA"), show_col_types = FALSE)
+      
+      # clean naming conventions, example "Retrievers (Labrador)" -> "Labrador Retriever"
+      clean_rank_breed <- function(x) {
+        m <- str_match(x, "^(.*?)s? \\((.*)\\)$")
+        ifelse(!is.na(m[, 1]), paste(m[, 3], m[, 2]), x)
+      }
+      
+      # slider specifications 
+      breed_top10 <- breed_rank_raw %>%
+        select(Breed, ends_with("Rank")) %>%
+        pivot_longer(-Breed, names_to = "year", values_to = "rank") %>%
+        mutate(year = parse_number(year), Breed = clean_rank_breed(Breed)) %>%
+        mutate(Breed = recode(Breed, "German Shepherd Dogs" = "German Shepherd")) %>%   
+        filter(!is.na(rank), rank <= 10) %>%
+        arrange(Breed, year) %>%
+        group_by(Breed) %>%
+        mutate(run = cumsum(year - lag(year, default = first(year)) > 1)) %>%
+        ungroup() %>%
+        mutate(grp = paste(Breed, run))
+      
+      breed_years <- sort(unique(breed_top10$year))
+      
+      # muted colors based on each breed's typical coat
+      coat_cols <- c(
+        "Labrador Retriever"         = "#D8BE82",
+        "Golden Retriever"           = "#C4894A",
+        "German Shepherd"            = "#7A5C3E",
+        "Beagles"                    = "#B98B66",
+        "Bulldogs"                   = "#D3B5A0",
+        "Yorkshire Terriers"         = "#6F87A0",
+        "Boxers"                     = "#B25E3F",
+        "Poodles"                    = "#8E8E96",
+        "Rottweilers"                = "#3E3A39",
+        "Dachshunds"                 = "#8B3A2E",
+        "French Bulldogs"            = "#A39A8E",
+        "German Shorthaired Pointer" = "#6B4A3A",
+        "Pembroke Welsh Corgis"      = "#E0A060"
+      )
+      
+      # muted gray-brown fallback for any breed not listed above
+      breeds_in_data <- unique(breed_top10$Breed)
+      breed_pal <- setNames(rep("#9A8F85", length(breeds_in_data)), breeds_in_data)
+      matched <- intersect(names(coat_cols), breeds_in_data)
+      breed_pal[matched] <- coat_cols[matched]
+    
       
       # TRAITS & TRENDS PAGE -------------------------
       
+      #add features to page 
       tabItem(
         tabName = "traits",
         
         h1("Traits & Trends"),
+        # map caption
+        p("Explore dog breeds by country of origin. ..."),   # keep your full text
         
-        p("Explore dog breeds by country of origin. Colored countries have recorded breeds; their colors indicate continent (see the map key). Hover over a country to see its breed count, then click to view the breed names, photos, and descriptions."),
+        dog_map, 
+        p(em("Data reflects breeds officially recognized by the Fédération Cynologique Internationale")), #map caption
         
-        dog_map
+        h2("Top 10 Most Popular Dog Breeds Over Time"),
+        
+        p("Press the play button or use the slider to see how the top 10 most popular dog breeds have shifted over time!"), #slider caption
+        
+        # play button specifications - set button size, color, and center in the page 
+        tags$style(HTML("
+                  .slider-animate-container { text-align: center !important; width: 100%; }
+                  .slider-animate-button { font-size: 36px !important; padding: 6px 14px; }
+                  a.slider-animate-button, a.slider-animate-button * { color: #FF7F00 !important; }
+                  ")),
+        # cute dog sound when the play button is pressed
+        tags$script(HTML("
+          var dogSound = new Audio('sounds/cute_dog_sound.mp3');
+          $(document).on('click', '.slider-animate-button', function () {
+            dogSound.currentTime = 0;
+            dogSound.play();
+          });
+        ")),
+        
+        sliderInput(
+          "breed_year", "Year",
+          min = min(breed_years), max = max(breed_years), value = min(breed_years),
+          step = 1, sep = "", width = "100%",
+          animate = animationOptions(interval = 900)   # adds a play button
+        ),
+        
+        plotOutput("breed_plot", height = "600px")
       )
       
       
