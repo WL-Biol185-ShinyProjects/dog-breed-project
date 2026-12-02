@@ -1,10 +1,15 @@
       tabItem(
+  #connects to sidebar menu button
         tabName = "souldog",
         
+  #creates container to group questions tgth, set bg color to light beige,
+  #padding gives space between content and container edge, border-radius rounds 
+  #container corners
+  
         div(
           style = "
       background-color: #F5F1EB;
-      padding: 30px;
+      padding: 30px; 
       border-radius: 15px;
     ",
           
@@ -42,6 +47,9 @@
       ",
             h3("1. How active are you?",
                style = "color: #594637;"),
+      #makes selectable MC options, "energy" is input ID for answer recognition
+      #in server, null omits sep label above choices, choices = c( creates answer choice
+      #collection
             radioButtons("energy", NULL, choices = c(
               "I prefer relaxing" = 1,
               "I'm fairly laid-back" = 2,
@@ -197,8 +205,11 @@
         text-align: center;
         padding: 20px;
       ",
+    #creates clickable button to trigger server action
             actionButton(
+    #input ID for server to detect clicks
               "match",
+    #text displayed on button
               "🐾 Find My Dog Breed!",
               style = "
           background-color: #A47755;
@@ -221,13 +232,14 @@
         margin-top: 15px;
         border: 1px solid #E5DED5;
       ",
+  #placeholder for generated results
             uiOutput("breed_result"),
             
             h3(
               "🐶 Your Top 3 Matches",
               style = "color: #594637;"
             ),
-            
+  #displays server generated table
             tableOutput("other_matches")
           )
         )
