@@ -138,7 +138,7 @@ tabItem(
     column(
       width = 12,
       tags$img(
-        src = "home/ermmm.png",
+        src = "home/k.png",
         class = "heart-image",
         alt = "Maltase and Amylase Activity in Wolves and Dogs",
         style = "
@@ -177,19 +177,19 @@ tabItem(
       friend can now get the nutrients they need from their daily bowl of kibble.",
       
       tags$strong("c."),
-      "In the histogram above, the majority of wolves (blue) are clustered 
+      "The majority of wolves (blue) are clustered 
       around 2 copies of the AMY2B amylase gene, where dogs (red) have a much 
       wider distribution of copies, with a cluster between 8 and 18. This suggests 
       that the average dog has many more copies of the amylase gene than the average wolf. 
       Genes contain the basic information needed to produce proteins, in this case amylase.",
       
       tags$strong("d."),
-      "Figure D measures pancreatic mRNA expression of the amylase gene. MRNA provides chemical 
+      "Pancreatic mRNA expression of the amylase gene is depicted. MRNA provides chemical 
       instructions for producing protein, so higher expression levels in all dogs 
-      (red) sampled reinforce greater amylase expression in dogs.",
+      (red) sampled further supports greater amylase expression in dogs.",
       
       tags$strong("e."),
-      "Figure E completes the picture; dogs (red) exhibit universally higher 
+      "This completes the picture, as dogs (red) exhibit universally higher 
       blood amylase activity. Higher amylase activity means dogs have greater capacity to process starch."
     ),
   

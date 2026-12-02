@@ -51,14 +51,6 @@ paw_css <- paste0(
   "cursor: url(\"data:image/svg+xml;utf8,",
   paw_svg,
   "\") 12 12, auto !important;",
-  "}",
-  
-  ".heart-image {",
-  "display: block;",
-  "width: 85%;",
-  "max-width: 1100px;",
-  "height: auto;",
-  "margin: 20px auto 30px auto;",
   "}"
 )
 
