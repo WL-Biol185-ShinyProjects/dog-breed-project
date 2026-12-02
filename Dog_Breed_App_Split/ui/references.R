@@ -27,7 +27,7 @@ tags$ul(
     href = "https://www.telegraph.co.uk/women/womens-life/
     11557289/RIP-Tinkerbell-and-Paris-Hiltons-brand-of-handbog-dog-celebrity.html",
     target="_blank",
-    "Photo: Paris Hilton"
+    "Photo: Reese Witherspoon"
   )),
   
   tags$li(tags$a(

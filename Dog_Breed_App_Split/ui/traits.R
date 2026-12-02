@@ -7,6 +7,7 @@ library(tidyr)
 library(readr)
 library(sf)
 library(rnaturalearth)
+addResourcePath("sounds", "Data")
       
  # Code for interactive dog breed world map 
       fci_breeds_clean <- read_csv("Data/fci_breeds_clean.csv")
@@ -133,8 +134,13 @@ library(rnaturalearth)
         levels  = names(continent_cols)
       )
         # Map specifications 
-      dog_map <- leaflet(world_breeds) %>%
-        addTiles() %>%
+      dog_map <- leaflet(world_breeds,
+                         width = "100%", height = 750,
+                         options = leafletOptions(minZoom = 2)) %>%
+        addTiles(options = tileOptions(noWrap = TRUE)) %>%            # no repeated copies of the world
+        setView(lng = 10, lat = 25, zoom = 3) %>%                     # starting position and zoom
+        setMaxBounds(lng1 = -180, lat1 = -85,
+                     lng2 =  180, lat2 =  85) %>%                     # can't drag past the world's edges
         addPolygons(
           fillColor   = ~ifelse(is.na(breed_list), "grey", continent_pal(continent)),
           fillOpacity = 0.6,
@@ -271,6 +277,14 @@ library(rnaturalearth)
                   .slider-animate-button { font-size: 36px !important; padding: 6px 14px; }
                   a.slider-animate-button, a.slider-animate-button * { color: #FF7F00 !important; }
                   ")),
+        # cute dog sound when the play button is pressed
+        tags$script(HTML("
+          var dogSound = new Audio('sounds/cute_dog_sound.mp3');
+          $(document).on('click', '.slider-animate-button', function () {
+            dogSound.currentTime = 0;
+            dogSound.play();
+          });
+        ")),
         
         sliderInput(
           "breed_year", "Year",
@@ -281,4 +295,5 @@ library(rnaturalearth)
         
         plotOutput("breed_plot", height = "600px")
       )
+      
       
