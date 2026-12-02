@@ -95,13 +95,20 @@ tabItem(
   ),
   
   # MAIN DOG IMAGE
+  
+  #divide website into 12 column grid
   fluidRow(
+  #create a column
     column(
+  #make image take up whole width
       width = 12,
       tags$img(
+  #where to find image
         src = "home/wolfpug.png",
+  #connects to styling if necessary
         class = "hero-image",
-        alt = "Dogs"
+  #for accessibility, also shos in place if image if not loading
+        alt = "Wolf Face vs. Pug Face"
       )
     )
   ),
@@ -109,6 +116,7 @@ tabItem(
   # DOMESTICATION SECTION
   h2("The History of Dogs"),
   
+  #new line of writing
   p(
     class = "home-text",
     "Dogs (Canis familiaris) were the first species to be
@@ -158,6 +166,7 @@ tabItem(
   
   p(
     class = "home-text",
+  #bold writing
     tags$strong( "Figure 1. Maltase and Amylase Activity in Wolves and Dogs"),
     
     p(
@@ -201,7 +210,7 @@ tabItem(
       tags$img(
         src = "home/bowl.gif",
         style = "width:100%; border-radius:12px; margin:15px 0;",
-        alt = "Dog animation"
+        alt = "Dog Rushing to Food Bowl Gif"
       )
     )
   ),
@@ -216,7 +225,7 @@ tabItem(
       class = "gallery-card",
       tags$img(
         src = "home/huntdog.jpg",
-        alt = "Jomon"
+        alt = "Museum Model of Jōmon Hunt"
       ),
       p(
         class = "gallery-caption",
@@ -233,7 +242,7 @@ tabItem(
       class = "gallery-card",
       tags$img(
         src = "home/bronzeJhunt.jpg",
-        alt = "Bronze"
+        alt = "Bronze Bell of Jōmon Hunt"
       ),
       p(
         class = "gallery-caption",
@@ -247,7 +256,7 @@ tabItem(
       class = "gallery-card",
       tags$img(
         src = "home/renaissance dog.jpg",
-        alt = "Painting"
+        alt = "Las Meninas"
       ),
       p(
         class = "gallery-caption",
@@ -261,7 +270,7 @@ tabItem(
       class = "gallery-card",
       tags$img(
         src = "home/dogpull.jpeg",
-        alt = "Dog pulling"
+        alt = "Dog Pulling Child in Wagon"
       ),
       p(
         class = "gallery-caption",
@@ -275,7 +284,7 @@ tabItem(
       class = "gallery-card",
       tags$img(
         src = "home/blonde.jpg",
-        alt = "Chihuahua"
+        alt = "Reese Witherspoon Holding a Chihuahua"
       ),
       p(
         class = "gallery-caption",
